@@ -1,0 +1,28 @@
+[profile.default]
+src     = "src"
+test    = "test"
+script  = "script"
+out     = "out"
+libs    = ["lib"]
+solc    = "0.8.20"
+optimizer       = true
+optimizer_runs  = 9999
+via_ir          = true    # required for ApolloXPosition struct (15 fields)
+fs_permissions  = [{ access = "read-write", path = "../../apps/web" }]
+
+# Fuzz settings — 10_000 runs minimum before mainnet
+[profile.default.fuzz]
+runs = 10000
+
+# Fork tests — BSC mainnet
+[profile.fork]
+fork_url         = "https://bsc-dataseed.binance.org"
+fork_block_number = 40000000   # update to a recent block before each test run
+
+# Coverage profile — via_ir needed for accurate line coverage on complex contracts
+[profile.coverage]
+via_ir = true
+
+[rpc_endpoints]
+bsc      = "https://bsc-dataseed.binance.org"
+bsc_test = "https://data-seed-prebsc-1-s1.binance.org:8545"

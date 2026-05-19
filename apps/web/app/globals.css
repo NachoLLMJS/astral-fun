@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:      #05060e;
+  --surface: #0c0e1a;
+  --surface2: #111426;
+  --border:  #1c2040;
+  --border2: #252a50;
+  --muted:   #454d70;
+  --text:    #b8c0e0;
+  --bright:  #e4e8ff;
+  --accent:  #7b86ff;
+  --accent2: #a78bfa;
+  --green:   #1de9a0;
+  --red:     #ff4d6d;
+  --gold:    #f5c542;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* RainbowKit overrides */
+[data-rk] {
+  --rk-colors-accentColor: #7b86ff !important;
+  --rk-colors-modalBackground: #0c0e1a !important;
+  --rk-colors-modalBorder: #1c2040 !important;
+  --rk-colors-modalText: #e4e8ff !important;
+  --rk-colors-modalTextDim: #454d70 !important;
+  --rk-colors-actionButtonBorder: #1c2040 !important;
+}
+
+@layer components {
+  .card {
+    @apply bg-[#0c0e1a] border border-[#1c2040] rounded-2xl;
+  }
+  .card-hover {
+    @apply hover:border-[#7b86ff]/40 hover:bg-[#0e1120] transition-all duration-200;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed select-none;
+  }
+  .btn-primary {
+    @apply btn bg-[#7b86ff] hover:bg-[#8f98ff] text-white px-5 py-2.5 text-sm;
+  }
+  .btn-ghost {
+    @apply btn border border-[#1c2040] hover:border-[#7b86ff]/50 text-[#b8c0e0] hover:text-[#e4e8ff] px-5 py-2.5 text-sm;
+  }
+  .btn-success {
+    @apply btn bg-[#1de9a0]/15 hover:bg-[#1de9a0]/25 border border-[#1de9a0]/30 text-[#1de9a0] px-5 py-2.5 text-sm;
+  }
+  .btn-danger {
+    @apply btn bg-[#ff4d6d]/15 hover:bg-[#ff4d6d]/25 border border-[#ff4d6d]/30 text-[#ff4d6d] px-5 py-2.5 text-sm;
+  }
+  .input {
+    @apply w-full bg-[#05060e] border border-[#1c2040] focus:border-[#7b86ff]/60 rounded-xl px-4 py-3 text-[#e4e8ff] text-sm outline-none transition-colors placeholder:text-[#454d70];
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-medium;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #e4e8ff 0%, #7b86ff 50%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effects */
+.glow-accent { box-shadow: 0 0 20px rgba(123, 134, 255, 0.15); }
+.glow-green  { box-shadow: 0 0 20px rgba(29, 233, 160, 0.15); }
+
+/* Animated orb */
+@keyframes orb-float {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.6; }
+  50%       { transform: translateY(-12px) scale(1.05); opacity: 0.8; }
+}
+.orb {
+  animation: orb-float 6s ease-in-out infinite;
+  background: radial-gradient(circle at 40% 40%, #7b86ff, #a78bfa, transparent 70%);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+/* Progress bar */
+.progress-track {
+  @apply h-1.5 rounded-full bg-[#1c2040] overflow-hidden;
+}
+.progress-fill {
+  @apply h-full rounded-full transition-all duration-700;
+  background: linear-gradient(90deg, #7b86ff, #1de9a0);
+}
+
+/* Tab strip */
+.tab-strip {
+  @apply flex bg-[#05060e] border border-[#1c2040] rounded-xl p-1 gap-1;
+}
+.tab-item {
+  @apply flex-1 py-2 px-3 text-sm font-medium rounded-lg transition-all duration-150 cursor-pointer text-center;
+}
+.tab-item.active  { @apply bg-[#7b86ff] text-white; }
+.tab-item.inactive { @apply text-[#454d70] hover:text-[#b8c0e0]; }
+
+/* Graduation sweep animation */
+@keyframes graduation-sweep {
+  0%   { transform: translateX(-100%); }
+  60%  { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+.animate-graduation-sweep {
+  width: 60%;
+  animation: graduation-sweep 1.8s ease-in-out infinite;
+}
+
+/* Skeleton */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #0c0e1a 25%, #111426 50%, #0c0e1a 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 6px;
+}

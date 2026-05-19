@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+cache/
+artifacts/
+typechain-types/
+
+# Large binaries
+*.node
+
+# Foundry
+packages/contracts/out/
+packages/contracts/cache/
+packages/contracts/broadcast/*/31337/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+apps/backend/.env
+apps/web/.env.local
+
+# DB / state files
+apps/backend/db/*.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Misc
+*.pdf
+assets/gen_pdf.py

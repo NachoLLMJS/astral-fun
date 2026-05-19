@@ -1,0 +1,12 @@
+{
+  "name": "astralfun-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:web":        "npm --workspace apps/web run dev",
+    "dev:backend":    "npm --workspace apps/backend run dev",
+    "test:contracts": "cd packages/contracts && forge test",
+    "build:contracts": "cd packages/contracts && forge build"
+  }
+}
